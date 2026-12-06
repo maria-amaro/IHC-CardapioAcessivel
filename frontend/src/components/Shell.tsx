@@ -72,6 +72,10 @@ export function Footer() {
           {RESTAURANT.name} · Cardápio Acessível
         </p>
         <p>Boa comida. Mais autonomia.</p>
+        <p className="hint">
+          Tradução para Libras por VLibras (governo federal): é automática, pode errar e não substitui um intérprete. Ao abrir o cardápio, seu navegador
+          contacta o vlibras.gov.br, e o texto que você selecionar para traduzir é enviado a esse serviço. Em caso de alergia, confirme com a equipe.
+        </p>
       </div>
     </footer>
   );

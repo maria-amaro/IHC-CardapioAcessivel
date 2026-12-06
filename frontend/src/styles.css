@@ -985,3 +985,10 @@ ul {
     margin-bottom: 1rem;
   }
 }
+
+/* Reserva a faixa onde fica o botão do VLibras (borda direita) para ele não cobrir textos. */
+html[data-libras="on"] .a11y-bar__inner,
+html[data-libras="on"] .main,
+html[data-libras="on"] .footer {
+  padding-right: 3.5rem;
+}

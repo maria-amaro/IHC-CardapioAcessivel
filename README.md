@@ -3,6 +3,8 @@
 
 Cardápio digital para uso presencial em restaurantes. A proposta é que a pessoa escaneie um QR code na mesa, abra o cardápio web no próprio celular e consulte pratos, ingredientes e alérgenos com recursos de acessibilidade.
 
+> **Entrega final (Grupo 20, IHC · UFABC 2026):** este ramo (`main`) guarda a versão publicada em https://ihc-cardapio-acessivel.vercel.app, que é só de frontend e agora inclui o botão de tradução para Libras (VLibras). O projeto completo (contas de restaurante, backend, fotos, testes e o projeto escrito em `docs/projeto-final/`) está no ramo [`entrega-final`](https://github.com/maria-amaro/IHC-CardapioAcessivel/tree/entrega-final).
+
 ## Aplicação
 
 O frontend oficial está em [`frontend/`](frontend/README.md). Ele contém o protótipo web responsivo, com páginas de cardápio, detalhes do prato, ajustes de acessibilidade e pedido demonstrativo.

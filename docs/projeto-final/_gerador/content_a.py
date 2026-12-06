@@ -29,7 +29,7 @@ add(("bul", [
     "**Link público:** o endereço " + SITE + " já está impresso nos QR codes dos slides e não pode mudar; por isso a hospedagem do servidor segue em aberto (Seção {sec:git_sec}).",
 ]))
 add(("h2", "Como ler este documento e o que é evidência"))
-add(("p", "O documento reúne, em um único texto, os nove itens exigidos para a entrega final. As seções seguem a ordem do enunciado. Cada afirmação sobre testes está ligada a uma evidência concreta. Onde a informação depende de material que não está neste repositório (quadro do Trello, número do grupo, eventuais ajustes pedidos nas apresentações), o texto traz um campo destacado, como [[este exemplo]], para ser completado. A autora não fará teste de usabilidade com usuários nem piloto em restaurante, e nenhum resultado desse tipo foi inventado: o guia da disciplina avisa que um plano sem evidências vale como intenção, não como teste."))
+add(("p", "O documento reúne, em um único texto, os nove itens exigidos para a entrega final. As seções seguem a ordem do enunciado. Cada afirmação sobre testes está ligada a uma evidência concreta. A autora não fará teste de usabilidade com usuários nem piloto em restaurante, e nenhum resultado desse tipo foi inventado: o guia da disciplina avisa que um plano sem evidências vale como intenção, não como teste."))
 add(("table", "Quadro", "Situação de cada item da entrega", ["Item", "Seção", "Situação"], [
     ["1. Canvas e Trello", "{sec:canvas_sec}", "Canvas descrito e quadro do Trello com captura ({ref:figtrello})"],
     ["2. Levantamento de requisitos revisado", "{sec:req_sec}", "Completo, com tabela de alterações"],
@@ -45,7 +45,7 @@ add(("table", "Quadro", "Situação de cada item da entrega", ["Item", "Seção"
 # ---------------------------------------------------------------- 2 CANVAS E TRELLO
 add(("h1", "CANVAS DO PROJETO E ORGANIZAÇÃO NO TRELLO", "canvas_sec"))
 add(("h2", "Canvas do projeto atualizado"))
-add(("p", "O {ref:canvas} reproduz o canvas de gestão do projeto (\"O canvas em uma página\", entregue na Etapa 1) e acrescenta, na terceira coluna, o que mudou até a entrega final. A atualização foi escrita a partir dos documentos e do código do projeto; [[conferir se concorda com cada linha]]."))
+add(("p", "O {ref:canvas} reproduz o canvas de gestão do projeto (\"O canvas em uma página\", entregue na Etapa 1) e acrescenta, na terceira coluna, o que mudou até a entrega final. A atualização foi escrita a partir dos documentos e do código do projeto."))
 add(("table", "Quadro", "Canvas do projeto e atualização na entrega final", ["Bloco", "Canvas da Etapa 1", "Situação na entrega final"], [
     ["Pitch", "Um cardápio que mostra informações relevantes sobre a comida de maneira acessível para pessoas com deficiência ou dificuldades tecnológicas.", "Mantido. O foco passou a ser a consulta presencial por QR code, e não o delivery."],
     ["Justificativas", "Muitos sites e aplicativos de comida não trazem ingredientes, o que dificulta saber se o prato tem alérgeno.", "Mantida e reforçada pelo benchmarking com o iFood (Seção {sec:bench_sec})."],

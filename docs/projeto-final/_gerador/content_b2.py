@@ -81,7 +81,7 @@ ETH["checklist"] = [
 # ============================================================ 6 DESIGN ÉTICO
 add(("h1", "DESIGN ÉTICO", "etico_sec"))
 add(("h2", "Método e base"))
-add(("p", "A análise usou obrigatoriamente a planilha \"Proposta de Desenho Ético do Projeto\", que se apoia nas dez diretrizes da Design Justice Network (D1 a D10), no Value Sensitive Design e na Lei Geral de Proteção de Dados (DESIGN JUSTICE NETWORK, 2018; FRIEDMAN; HENDRY, 2019; BRASIL, 2018). As seis partes da planilha estão respondidas nas seções 6.2 a 6.7 e na planilha preenchida, entregue junto com este documento (arquivo Proposta_de_Desenho_Etico_Cardapio_Acessivel.xlsx). As respostas partem de fatos do protótipo e do código. [[Revisar cada resposta antes de entregar.]]"))
+add(("p", "A análise usou obrigatoriamente a planilha \"Proposta de Desenho Ético do Projeto\", que se apoia nas dez diretrizes da Design Justice Network (D1 a D10), no Value Sensitive Design e na Lei Geral de Proteção de Dados (DESIGN JUSTICE NETWORK, 2018; FRIEDMAN; HENDRY, 2019; BRASIL, 2018). As seis partes da planilha estão respondidas nas seções 6.2 a 6.7 e na planilha preenchida, entregue junto com este documento (arquivo Proposta_de_Desenho_Etico_Cardapio_Acessivel.xlsx). As respostas partem de fatos do protótipo e do código."))
 add(("h2", "Mapa de usuários (Parte 1)"))
 add(("table", "Quadro", "Mapa de usuários diretos e indiretos", ["Usuário", "Tipo", "Pode ficar de fora?", "Valores em jogo", "Como o grupo vai ouvir"], [[u, t, "Sim" if f else "Não", v, o] for (u, t, f, v, o) in ETH["mapa"]], "Planilha de Desenho Ético, Parte 1 (2026).", [3.8, 1.5, 1.6, 4.2, 4.4], "mapa"))
 add(("h2", "Diretrizes da Design Justice Network (Parte 2)"))

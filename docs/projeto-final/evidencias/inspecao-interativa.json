@@ -1,0 +1,210 @@
+{
+  "data": "2026-12-06T16:04:20.210Z",
+  "base": "http://127.0.0.1:3100",
+  "teclado_tabs_ate_filtro_amendoim": 17,
+  "teclado_filtro_resultado": "Tamanho atual: 100%",
+  "teclado_pratos_visiveis_apos_filtro": 2,
+  "teclado_tabs_ate_ver_detalhes": 29,
+  "teclado_url_apos_enter": "/casa-do-ipe/prato/bowl-da-horta",
+  "teclado_trilha": [
+    "1:Pular para o conteúdo",
+    "2:Ajustes",
+    "3:A mais: aumentar texto",
+    "4:Contraste",
+    "5:Navegar por voz",
+    "6:Leitor de tela ligado",
+    "7:Limpar filtros",
+    "8:Chamar atendimento",
+    "9:Meu pedido · 0 itens",
+    "10:Área do restaurante",
+    "11:",
+    "12:Buscar por voz",
+    "13:Sem glúten",
+    "14:Sem leite",
+    "15:Sem lactose",
+    "16:Sem ovo",
+    "17:Sem amendoim",
+    "18:Sem castanhas e nozes",
+    "19:Sem soja",
+    "20:Sem peixe",
+    "21:Sem crustáceos",
+    "22:Sem moluscos",
+    "23:Sem látex natural",
+    "24:Vegano",
+    "25:Vegetariano",
+    "26:O que significa cada filtro?",
+    "27:Limpar filtros",
+    "28:Ouvir opções do cardápio",
+    "29:Ver detalhes do prato Bowl da horta"
+  ],
+  "teclado_sem_foco_visivel": [],
+  "primeiro_tab": {
+    "text": "Pular para o conteúdo",
+    "visivel": true
+  },
+  "reflow_320_100": {
+    "sw": 320,
+    "cw": 320
+  },
+  "reflow_320_200": {
+    "sw": 354,
+    "cw": 320
+  },
+  "reflow_320_200_espacamento": {
+    "sw": 397,
+    "cw": 320
+  },
+  "alvos": {
+    "total": 39,
+    "menor_lado_min": 34,
+    "abaixo_de_44": [
+      {
+        "t": "Saiba mais",
+        "w": 145,
+        "h": 34
+      }
+    ],
+    "qtd_abaixo_de_44": 1
+  },
+  "busca_sem_resultado": "Sua segurança vem primeiro.\n\nNossa cozinha compartilha utensílios e superfícies. Não garantimos ausência de alérgenos. Se você tem alergia alimentar, converse c",
+  "pedido_vazio": "Voltar ao cardápio\nMeu pedido\n\nMesa 08 · 0 itens\n\nSeu pedido está vazio.\n\nEscolha um prato no cardápio e use “Adicionar ao pedido”.",
+  "chamar_atendimento_mensagem": "Demonstração: a equipe não foi avisada. Se precisar de ajuda agora, chame um atendente no salão (Mesa 08).",
+  "voz_resposta": "Sem permissão para usar o microfone. Libere o acesso nas configurações do navegador.",
+  "voz_suporte_neste_navegador": true,
+  "pedido_pagina": "Voltar ao cardápio\nMeu pedido\n\nMesa 08 · 0 itens\n\nSeu pedido está vazio.\n\nEscolha um prato no cardápio e use “Adicionar ao pedido”.",
+  "login_erro": "E-mail ou senha incorretos.",
+  "cadastro_erros": [
+    "Informe um e-mail válido.",
+    "A senha precisa ter pelo menos 10 caracteres."
+  ],
+  "paginas": [
+    {
+      "path": "/",
+      "titulo": "Cardápio Acessível",
+      "h1": "Cardápio Acessível",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/casa-do-ipe",
+      "titulo": "Cardápio · Casa do Ipê",
+      "h1": "Cardápio Acessível",
+      "lang": "pt-BR",
+      "landmarks": [
+        "header",
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/casa-do-ipe/ajustes",
+      "titulo": "Ajustes de acessibilidade · Casa do Ipê",
+      "h1": "Ajustes de acessibilidade",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/casa-do-ipe/pedido",
+      "titulo": "Meu pedido · Casa do Ipê",
+      "h1": "Meu pedido",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/entrar",
+      "titulo": "Entrar na área do restaurante · Cardápio Acessível",
+      "h1": "Entrar na área do restaurante",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/criar-conta",
+      "titulo": "Criar conta de restaurante · Cardápio Acessível",
+      "h1": "Criar conta de restaurante",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/casa-do-ipe/prato/inexistente",
+      "titulo": "Prato · Casa do Ipê",
+      "h1": "Prato não encontrado",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "path": "/nao-existe-esse-restaurante",
+      "titulo": "Cardápio · Cardápio Acessível",
+      "h1": "Cardápio não encontrado",
+      "lang": "pt-BR",
+      "landmarks": [
+        "main",
+        "footer"
+      ]
+    }
+  ],
+  "acoes_por_tarefa": {
+    "T1": "1 toque no filtro 'Sem amendoim' (a lista atualiza na hora e informa pratos ocultos)",
+    "T2": "1 toque em 'Ver detalhes do prato' (alérgenos e contato cruzado na mesma página)",
+    "T3": "3 toques em A+ (100→125→150→200%) e 1 no interruptor 'Contraste'; ou 1 toque em Ajustes e escolher"
+  },
+  "reflow_320_200_causas": {
+    "/casa-do-ipe": {
+      "scrollWidth": 354,
+      "elementos": [
+        "font-control (A- 200% A+) até 336 px",
+        "botão A+ até 336 px",
+        "Área do restaurante até 354 px",
+        "filtros Sem amendoim, Sem castanhas e nozes, Sem crustáceos até 334 px"
+      ]
+    },
+    "/casa-do-ipe/ajustes": {
+      "scrollWidth": 506,
+      "elementos": [
+        "font-control",
+        "botões A+",
+        "amostras de cor (swatch) até 414 px"
+      ]
+    },
+    "/casa-do-ipe/pedido": {
+      "scrollWidth": 336
+    },
+    "/entrar": {
+      "scrollWidth": 336
+    },
+    "/casa-do-ipe/prato/frango-com-amendoim": {
+      "scrollWidth": 358
+    }
+  },
+  "busca_sem_resultado_texto": "Nenhum prato encontrado. Tente buscar por outro nome ou ingrediente.",
+  "pedido_envio_mensagem": "Demonstração: nenhum pedido foi enviado à equipe. Para pedir de verdade, fale com um atendente.",
+  "foco_coberto": {
+    "390x844_100%": {
+      "paradas": 44,
+      "cobertas_do_projeto": 0,
+      "excecao": "contêiner do VLibras (terceiro, altura zero)"
+    },
+    "320x640_200%": {
+      "paradas": 44,
+      "cobertas_do_projeto": 0,
+      "excecao": "contêiner do VLibras (terceiro, altura zero)"
+    }
+  }
+}

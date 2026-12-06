@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import { CROSS_CONTACT_NOTICE, DISHES, FILTERS, RESTAURANT, joinList, normalize } from "../data/menu";
+import { ALLERGEN_INFO, FILTERS, joinList, normalize, type Dish } from "../data/menu";
+import { useMenu, usePublishedDishes } from "../data/store";
 import { DishCard } from "../components/DishCard";
 import { Icon } from "../components/Icon";
 import { RestaurantHeader } from "../components/Shell";
@@ -13,6 +14,8 @@ import { useVoice } from "../state/voice";
 export function MenuPage() {
   const { query, setQuery, filters, toggleFilter, clearFilters, showHidden, setShowHidden } = useFilters();
   const { shown, hidden, matching } = useVisibleDishes();
+  const { restaurant } = useMenu();
+  const published = usePublishedDishes();
   const { announce } = useAnnounce();
   const { settings } = useSettings();
   const voice = useVoice();
@@ -23,8 +26,16 @@ export function MenuPage() {
   const suggestions = useMemo(() => {
     const q = normalize(query);
     if (q.length < 2) return [];
-    return DISHES.filter((d) => normalize(d.name) !== q && normalize(`${d.name} ${d.ingredients.map((i) => i.name).join(" ")}`).includes(q)).slice(0, 3);
-  }, [query]);
+    return published.filter((d) => normalize(d.name) !== q && normalize(`${d.name} ${d.ingredients.map((i) => i.name).join(" ")}`).includes(q)).slice(0, 3);
+  }, [query, published]);
+
+  /* Agrupa por categoria, mantendo a ordem em que aparecem. */
+  const groups = useMemo(() => {
+    const map = new Map<string, Dish[]>();
+    for (const d of shown) map.set(d.category, [...(map.get(d.category) ?? []), d]);
+    return [...map.entries()];
+  }, [shown]);
+  const grouped = groups.length > 1;
 
   /* Anuncia o resultado quando busca ou filtros mudam (com pausa, para não repetir a cada tecla). */
   const first = useRef(true);
@@ -58,10 +69,12 @@ export function MenuPage() {
           </h1>
           <p className="lead">Escolha com calma. Aqui, cada ingrediente é claro.</p>
         </div>
-        <p className="status-pill">
-          <Icon name="clock" size={16} />
-          Pedidos abertos · {RESTAURANT.table}
-        </p>
+        {restaurant.table ? (
+          <p className="status-pill">
+            <Icon name="clock" size={16} />
+            Pedidos abertos · {restaurant.table}
+          </p>
+        ) : null}
       </div>
 
       <div className="menu-layout">
@@ -133,6 +146,20 @@ export function MenuPage() {
                 : "Nenhum filtro selecionado."}
             </p>
             <p className="hint">Os filtros consideram a receita. Confira também o aviso de contato cruzado.</p>
+            <details className="details">
+              <summary>O que significa cada filtro?</summary>
+              <ul className="plain-list">
+                {ALLERGEN_INFO.map((a) => (
+                  <li key={a.id}>
+                    <strong>{a.filterLabel}:</strong> {a.description}
+                    {a.anvisaItems ? ` (lista da ANVISA, item ${a.anvisaItems})` : ""}
+                  </li>
+                ))}
+                <li>
+                  <strong>Vegano e vegetariano:</strong> calculados a partir dos ingredientes cadastrados pelo restaurante.
+                </li>
+              </ul>
+            </details>
             <div className="stack-sm only-wide">
               <button
                 type="button"
@@ -162,13 +189,13 @@ export function MenuPage() {
               <p>
                 <strong>Sua segurança vem primeiro.</strong>
               </p>
-              <p>{CROSS_CONTACT_NOTICE}</p>
+              <p>{restaurant.crossContactNotice}</p>
             </div>
           </div>
 
           <div className="list-head">
             <h2 id="dishes-title" className="section-title">
-              Pratos principais
+              {grouped ? "Cardápio" : (groups[0]?.[0] ?? "Pratos principais")}
             </h2>
             <p className="hint">
               {shown.length} {shown.length === 1 ? "prato" : "pratos"} · Preço por porção
@@ -183,17 +210,24 @@ export function MenuPage() {
               <p>
                 {matching.length
                   ? "Seus filtros ocultaram todos os pratos encontrados. Você pode ver os pratos ocultos ou limpar os filtros."
-                  : "Tente buscar por outro nome ou ingrediente."}
+                  : published.length === 0
+                    ? "Este cardápio ainda não tem pratos publicados."
+                    : "Tente buscar por outro nome ou ingrediente."}
               </p>
             </div>
           ) : (
-            <ul className="dish-list">
-              {shown.map((d) => (
-                <li key={d.id}>
-                  <DishCard dish={d} filters={filters} />
-                </li>
-              ))}
-            </ul>
+            groups.map(([category, list]) => (
+              <div key={category} className="category">
+                {grouped ? <h3 className="category__title">{category}</h3> : null}
+                <ul className="dish-list">
+                  {list.map((d) => (
+                    <li key={d.id}>
+                      <DishCard dish={d} filters={filters} headingLevel={grouped ? 4 : 3} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
           )}
 
           {hidden.length ? (

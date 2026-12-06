@@ -19,6 +19,8 @@ const PATHS = {
   x: "M6 6l12 12M18 6 6 18",
   trash: "M5 7h14M10 7V4h4v3m-6 0 1 13h6l1-13",
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v6m0-9v.01",
+  download: "M12 4v11m-4-4 4 4 4-4M5 20h14",
+  upload: "M12 16V5m-4 4 4-4 4 4M5 20h14",
   shield: "M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Zm-3 9 2 2 4-4",
 } as const;
 

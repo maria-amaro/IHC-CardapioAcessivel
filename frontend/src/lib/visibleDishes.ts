@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { conflicts, DISHES, normalize, type Dish } from "../data/menu";
+import { conflicts, normalize, type Dish } from "../data/menu";
+import { usePublishedDishes } from "../data/store";
 import { useFilters } from "../state/app";
 
 export function matchesQuery(dish: Dish, query: string): boolean {
@@ -22,10 +23,11 @@ export interface VisibleDishes {
 
 export function useVisibleDishes(): VisibleDishes {
   const { query, filters, showHidden } = useFilters();
+  const dishes = usePublishedDishes();
   return useMemo(() => {
-    const matching = DISHES.filter((d) => matchesQuery(d, query));
+    const matching = dishes.filter((d) => matchesQuery(d, query));
     const compatible = matching.filter((d) => conflicts(d, filters).length === 0);
     const hidden = matching.filter((d) => conflicts(d, filters).length > 0);
     return { matching, compatible, hidden, shown: showHidden ? matching : compatible };
-  }, [query, filters, showHidden]);
+  }, [dishes, query, filters, showHidden]);
 }

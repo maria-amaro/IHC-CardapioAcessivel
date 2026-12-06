@@ -8,8 +8,11 @@ import {
   type ColorMode,
   type FontScale,
 } from "../state/settings";
-import { navigate, useAnnounce } from "../state/app";
+import { useAnnounce } from "../state/app";
+import { navigate } from "../state/router";
 import { useVoice } from "../state/voice";
+import { useLibrasStatus } from "../lib/libras";
+import { useAccount } from "../state/account";
 
 const COLOR_MODES: { id: ColorMode; label: string; desc: string }[] = [
   { id: "padrao", label: "Padrão", desc: "Cores verdes e fundo claro." },
@@ -30,6 +33,8 @@ export function SettingsPage() {
   const { announce } = useAnnounce();
   const voice = useVoice();
   const [focusDemo, setFocusDemo] = useState(false);
+  const account = useAccount();
+  const librasStatus = useLibrasStatus();
 
   return (
     <div className="detail settings">
@@ -53,14 +58,14 @@ export function SettingsPage() {
           </div>
 
           <div className="font-control font-control--lg" role="group" aria-label="Aumentar ou diminuir o texto">
-            <button type="button" className="btn btn--icon" aria-label="Diminuir texto" disabled={settings.fontScale === FONT_STEPS[0]} onClick={decreaseFont}>
+            <button type="button" className="btn btn--icon" aria-label="A menos: diminuir texto" disabled={settings.fontScale === FONT_STEPS[0]} onClick={decreaseFont}>
               A-
             </button>
             <output className="font-control__value">
               <span className="sr-only">Tamanho atual: </span>
               {settings.fontScale}%
             </output>
-            <button type="button" className="btn btn--icon" aria-label="Aumentar texto" disabled={settings.fontScale === FONT_STEPS[FONT_STEPS.length - 1]} onClick={increaseFont}>
+            <button type="button" className="btn btn--icon" aria-label="A mais: aumentar texto" disabled={settings.fontScale === FONT_STEPS[FONT_STEPS.length - 1]} onClick={increaseFont}>
               A+
             </button>
           </div>
@@ -161,6 +166,48 @@ export function SettingsPage() {
             “aumentar texto”, “alto contraste”, “chamar atendimento”.
             {voice.supported ? "" : " Seu navegador não oferece reconhecimento de voz; use o Chrome ou o Edge."}
           </p>
+        </section>
+
+        <section className="panel stack" aria-labelledby="libras-title">
+          <h2 id="libras-title" className="section-title">
+            Libras
+          </h2>
+          <p id="libras-desc">
+            Nas páginas do cardápio há sempre um botão azul do <strong>VLibras</strong> na lateral da tela, com o símbolo das mãos. Toque nele para
+            abrir o intérprete virtual. Depois, selecione o texto que quer ver em Libras, por exemplo a lista de ingredientes.
+          </p>
+          {account.status === "logged" ? (
+            <p className="notice notice--warn">
+              <Icon name="info" size={18} />
+              <span>O botão de Libras fica desativado enquanto você está logado como restaurante. Saia da conta para usá-lo.</span>
+            </p>
+          ) : null}
+          {account.status === "anon" && librasStatus === "loading" ? (
+            <p className="hint" role="status">
+              Carregando o VLibras…
+            </p>
+          ) : null}
+          {account.status === "anon" && librasStatus === "error" ? (
+            <p className="notice notice--danger" role="alert">
+              <Icon name="x" size={18} />
+              <span>Não foi possível carregar o VLibras. Verifique a conexão e recarregue a página.</span>
+            </p>
+          ) : null}
+          <div className="notice notice--warn">
+            <Icon name="alert" size={18} />
+            <div>
+              <p>
+                <strong>Bom saber:</strong>
+              </p>
+              <ul className="plain-list">
+                <li>A tradução é automática e pode errar. Se você tem alergia, confirme os ingredientes com a equipe do restaurante.</li>
+                <li>
+                  O VLibras é um serviço do governo federal. Ele é carregado junto com as páginas do cardápio, e o texto que você seleciona é
+                  enviado a ele para ser traduzido.
+                </li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section className="panel stack" aria-labelledby="kbd-title">

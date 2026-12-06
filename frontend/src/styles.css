@@ -410,6 +410,7 @@ ul {
 
 .restaurant {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   background: var(--surface);
@@ -524,6 +525,8 @@ ul {
   padding: 0;
 }
 .stack {
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
 }
 .stack-sm {
@@ -870,7 +873,7 @@ ul {
   color: #000;
 }
 .swatch--mono {
-  background: #777;
+  background: #6b6b6b;
   color: #fff;
 }
 
@@ -984,4 +987,316 @@ ul {
   .toast {
     margin-bottom: 1rem;
   }
+}
+
+/* ---------- Categorias na lista de pratos ---------- */
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.category__title {
+  font-size: 1.05rem;
+  color: var(--muted);
+  border-bottom: var(--bw) solid var(--border);
+  padding-bottom: 0.25rem;
+}
+.footer__link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Área do restaurante ---------- */
+
+.detail--wide {
+  max-width: 72rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.field .field-label {
+  margin-bottom: 0;
+}
+.field-required {
+  font-weight: 400;
+  color: var(--muted);
+}
+.input--plain {
+  padding-left: 0.75rem;
+  font: inherit;
+}
+textarea.input--plain {
+  resize: vertical;
+  line-height: 1.45;
+}
+.input--error {
+  border-color: var(--danger-border);
+  border-width: 3px;
+}
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--danger-text);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.panel--inner {
+  box-shadow: none;
+  background: var(--surface-2);
+}
+.check-grid {
+  display: grid;
+  gap: 0.25rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+.check input {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  margin-top: 0.1rem;
+  accent-color: var(--primary);
+}
+.check--lg {
+  padding: 0.75rem;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.check--error {
+  border-color: var(--danger-border);
+  border-width: 3px;
+}
+.error-summary:focus {
+  outline: none;
+}
+.error-summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.error-summary a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-list,
+.ing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.admin-row,
+.ing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.admin-row__main,
+.ing-row__main {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.admin-row__actions,
+.ing-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ing-row__note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 0 1 10rem;
+}
+.ing-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.ing-add .field {
+  flex: 1 1 14rem;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border: var(--bw) solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--surface);
+}
+.badge--ok {
+  border-color: var(--primary);
+  color: var(--ok-text);
+  background: var(--ok-bg);
+}
+.badge--warn {
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+  background: var(--warn-bg);
+}
+.badge--danger {
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+.file-btn {
+  position: relative;
+}
+.file-btn:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--surface);
+}
+
+.editor {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.editor__form,
+.editor__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+@media (min-width: 60rem) {
+  .editor {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .editor__preview {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+/* ---------- Fotos, links copiáveis e ajuda dos filtros ---------- */
+
+.dish-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  border: var(--bw) solid var(--border);
+  background: var(--surface-2);
+}
+.dish-photo--large {
+  max-width: 36rem;
+}
+.photo-field__preview {
+  max-width: 20rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  border: var(--bw) solid var(--border);
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.copy-row .input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.details {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-2);
+}
+.details summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+.details .plain-list {
+  padding-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.switch[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+.restaurant__owner {
+  margin-left: auto;
+}
+@media (max-width: 40rem) {
+  .restaurant__owner {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
+
+/* Reserva a faixa onde fica o botão do VLibras (borda direita) para ele não cobrir textos. */
+html[data-libras="on"] .a11y-bar__inner,
+html[data-libras="on"] .main,
+html[data-libras="on"] .footer {
+  padding-right: 3.5rem;
 }

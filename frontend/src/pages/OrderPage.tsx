@@ -1,12 +1,15 @@
 import { Icon } from "../components/Icon";
-import { RESTAURANT, formatPrice, getDish } from "../data/menu";
-import { navigate, useAnnounce, useOrder } from "../state/app";
+import { formatPrice } from "../data/menu";
+import { useMenu } from "../data/store";
+import { useAnnounce, useOrder } from "../state/app";
+import { navigate } from "../state/router";
 import { useVoice } from "../state/voice";
 
 export function OrderPage() {
   const { lines, count, totalCents, setQty, remove, clear } = useOrder();
   const { announce } = useAnnounce();
   const { callStaff } = useVoice();
+  const { restaurant, dishes } = useMenu();
 
   return (
     <div className="detail">
@@ -19,7 +22,7 @@ export function OrderPage() {
         Meu pedido
       </h1>
       <p className="lead">
-        {RESTAURANT.table} · {count} {count === 1 ? "item" : "itens"}
+        {restaurant.table ? `${restaurant.table} · ` : ""}{count} {count === 1 ? "item" : "itens"}
       </p>
 
       {lines.length === 0 ? (
@@ -33,7 +36,7 @@ export function OrderPage() {
         <>
           <ul className="order-list">
             {lines.map((line) => {
-              const dish = getDish(line.dishId);
+              const dish = dishes.find((d) => d.id === line.dishId);
               if (!dish) return null;
               const notes = dish.customizations.filter((c) => line.customizations.includes(c.id)).map((c) => c.summary);
               const titleId = `line-${line.key}`;
@@ -110,11 +113,11 @@ export function OrderPage() {
                 onClick={() => {
                   clear();
                   navigate("menu");
-                  announce("Pedido enviado à equipe. Esta é uma demonstração: nenhum dado foi enviado.");
+                  announce("Demonstração: nenhum pedido foi enviado à equipe. Para pedir de verdade, fale com um atendente.");
                 }}
               >
                 <Icon name="check" size={18} />
-                Enviar pedido à equipe
+                Enviar pedido (demonstração)
               </button>
               <button type="button" className="btn btn--secondary" onClick={callStaff}>
                 <Icon name="chat" size={18} />

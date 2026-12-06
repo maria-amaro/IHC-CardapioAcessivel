@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { DISHES, normalize, RESTAURANT } from "../data/menu";
+import { normalize } from "../data/menu";
+import { getMenu, getPublishedDishes } from "../data/store";
 import { createRecognition, recognitionSupported, speak, stopSpeaking, type RecognitionLike } from "../lib/speech";
 import { dishSpeech, menuSpeech } from "../lib/readAloud";
 import { useVisibleDishes } from "../lib/visibleDishes";
-import { navigate, useAnnounce, useFilters, useOrder, useRoute } from "./app";
+import { useAnnounce, useFilters, useOrder } from "./app";
+import { navigate, useRoute } from "./router";
 import { useSettings } from "./settings";
 
 interface VoiceApi {
@@ -36,7 +38,9 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const dictRef = useRef<RecognitionLike | null>(null);
 
   const callStaff = useCallback(() => {
-    announce(`Chamamos nossa equipe. Alguém virá até a ${RESTAURANT.table}.`);
+    const table = getMenu().restaurant.table;
+    // O aviso à equipe ainda não existe: a mensagem não pode dar a entender que alguém foi chamado.
+    announce(`Demonstração: a equipe não foi avisada. Se precisar de ajuda agora, chame um atendente no salão${table ? ` (${table})` : ""}.`);
   }, [announce]);
 
   /* Os comandos sempre usam o estado mais recente através deste ref. */
@@ -95,10 +99,12 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         window.dispatchEvent(new Event(ADD_CURRENT_EVENT));
         return;
       }
-      const dish = DISHES.find((d) => text.includes(normalize(d.name)));
-      if (dish) {
+      const dish = getPublishedDishes().find((d) => text.includes(normalize(d.name)));
+      if (dish && !dish.soldOut) {
         add(dish.id, []);
         announce(`${dish.name} adicionado ao pedido.`);
+      } else if (dish) {
+        announce(`${dish.name} está esgotado.`);
       } else {
         announce("Diga o nome do prato, por exemplo: adicionar bowl da horta.");
       }
@@ -108,13 +114,13 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       if (route.name === "dish") {
         window.dispatchEvent(new Event(READ_CURRENT_EVENT));
       } else {
-        const dish = DISHES.find((d) => text.includes(normalize(d.name)));
-        if (dish) speak(`dish-${dish.id}`, dishSpeech(dish));
+        const dish = getPublishedDishes().find((d) => text.includes(normalize(d.name)));
+        if (dish) speak(`dish-${dish.id}`, dishSpeech(dish, getMenu().restaurant.crossContactDetail));
         else speak("menu", menuSpeech(shown, filters));
       }
       return;
     }
-    const named = DISHES.find((d) => text.includes(normalize(d.name)) || text.includes(normalize(d.id.replace(/-/g, " "))));
+    const named = getPublishedDishes().find((d) => text.includes(normalize(d.name)) || text.includes(normalize(d.id.replace(/-/g, " "))));
     if (named) {
       navigate({ dish: named.id });
       return;

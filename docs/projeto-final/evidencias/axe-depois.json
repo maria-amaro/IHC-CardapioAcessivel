@@ -1,0 +1,312 @@
+{
+  "axeVersion": "4.14.1",
+  "date": "2026-12-06T15:51:55.002Z",
+  "base": "http://127.0.0.1:3100",
+  "results": [
+    {
+      "name": "mobile · página inicial",
+      "url": "/",
+      "violations": [],
+      "incomplete": [],
+      "passes": 37
+    },
+    {
+      "name": "mobile · cardápio",
+      "url": "/casa-do-ipe",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "passes": 48
+    },
+    {
+      "name": "mobile · cardápio com filtro",
+      "url": "/casa-do-ipe (filtro amendoim)",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "passes": 48
+    },
+    {
+      "name": "mobile · detalhe do prato",
+      "url": "/casa-do-ipe/prato/frango-com-amendoim",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2
+        }
+      ],
+      "passes": 42
+    },
+    {
+      "name": "mobile · ajustes",
+      "url": "/casa-do-ipe/ajustes",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2
+        }
+      ],
+      "passes": 45
+    },
+    {
+      "name": "mobile · pedido",
+      "url": "/casa-do-ipe/pedido",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "passes": 40
+    },
+    {
+      "name": "mobile · entrar",
+      "url": "/entrar",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "passes": 41
+    },
+    {
+      "name": "mobile · criar conta",
+      "url": "/criar-conta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "passes": 41
+    },
+    {
+      "name": "desktop · página inicial",
+      "url": "/",
+      "violations": [],
+      "incomplete": [],
+      "passes": 37
+    },
+    {
+      "name": "desktop · cardápio",
+      "url": "/casa-do-ipe",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 48
+    },
+    {
+      "name": "desktop · cardápio com filtro",
+      "url": "/casa-do-ipe (filtro amendoim)",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 48
+    },
+    {
+      "name": "desktop · detalhe do prato",
+      "url": "/casa-do-ipe/prato/frango-com-amendoim",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 42
+    },
+    {
+      "name": "desktop · ajustes",
+      "url": "/casa-do-ipe/ajustes",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 45
+    },
+    {
+      "name": "desktop · pedido",
+      "url": "/casa-do-ipe/pedido",
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": 1,
+          "targets": [
+            "#vlibras-access-wrapper,#vlibras-popup"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 40
+    },
+    {
+      "name": "desktop · entrar",
+      "url": "/entrar",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "name": "desktop · criar conta",
+      "url": "/criar-conta",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "name": "desktop · código de recuperação",
+      "url": "/criar-conta (após cadastro)",
+      "violations": [],
+      "incomplete": [],
+      "passes": 40
+    },
+    {
+      "name": "desktop · área do restaurante",
+      "url": "/auditoria-mxc0rnqi/editar",
+      "violations": [],
+      "incomplete": [],
+      "passes": 42
+    },
+    {
+      "name": "desktop · novo prato",
+      "url": "/auditoria-mxc0rnqi/editar/prato/novo",
+      "violations": [],
+      "incomplete": [],
+      "passes": 42
+    }
+  ]
+}

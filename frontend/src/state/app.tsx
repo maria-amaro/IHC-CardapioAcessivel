@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { getDish, type FilterId } from "../data/menu";
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import type { FilterId } from "../data/menu";
+import { useMenu } from "../data/store";
 
 /* ------------------------------------------------------------------ */
 /* Avisos (região ao vivo + aviso visível)                             */
@@ -126,6 +127,7 @@ const OrderCtx = createContext<OrderApi | null>(null);
 
 export function OrderProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<OrderLine[]>([]);
+  const { dishes } = useMenu();
 
   const add = useCallback((dishId: string, customizations: string[]) => {
     const sorted = [...customizations].sort();
@@ -148,7 +150,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(() => setLines([]), []);
 
   const count = lines.reduce((n, l) => n + l.qty, 0);
-  const totalCents = lines.reduce((sum, l) => sum + (getDish(l.dishId)?.priceCents ?? 0) * l.qty, 0);
+  const totalCents = lines.reduce((sum, l) => sum + (dishes.find((d) => d.id === l.dishId)?.priceCents ?? 0) * l.qty, 0);
 
   const value = useMemo(
     () => ({ lines, count, totalCents, add, setQty, remove, clear }),
@@ -161,41 +163,4 @@ export function useOrder(): OrderApi {
   const ctx = useContext(OrderCtx);
   if (!ctx) throw new Error("useOrder fora do OrderProvider");
   return ctx;
-}
-
-/* ------------------------------------------------------------------ */
-/* Rotas simples por hash (#/, #/prato/ID, #/ajustes, #/pedido)         */
-/* ------------------------------------------------------------------ */
-
-export type Route =
-  | { name: "menu" }
-  | { name: "dish"; id: string }
-  | { name: "settings" }
-  | { name: "order" };
-
-function parseHash(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  if (parts[0] === "prato" && parts[1] && getDish(decodeURIComponent(parts[1]))) {
-    return { name: "dish", id: decodeURIComponent(parts[1]) };
-  }
-  if (parts[0] === "ajustes") return { name: "settings" };
-  if (parts[0] === "pedido") return { name: "order" };
-  return { name: "menu" };
-}
-
-export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
-  useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash));
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
-  }, []);
-  return route;
-}
-
-export function navigate(to: "menu" | "settings" | "order" | { dish: string }) {
-  if (to === "menu") window.location.hash = "#/";
-  else if (to === "settings") window.location.hash = "#/ajustes";
-  else if (to === "order") window.location.hash = "#/pedido";
-  else window.location.hash = `#/prato/${encodeURIComponent(to.dish)}`;
 }

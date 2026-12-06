@@ -1,10 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
+import { DishPhoto } from "../components/DishPhoto";
 import { Icon } from "../components/Icon";
 import { Switch } from "../components/Switch";
-import { CROSS_CONTACT_DETAIL, conflicts, formatPrice, joinList, listAllergens, type Dish } from "../data/menu";
+import {
+  DEFAULT_CUSTOMIZATION_WARNING,
+  allergenDetail,
+  conflicts,
+  formatDate,
+  formatPrice,
+  freeFromText,
+  joinList,
+  listAllergens,
+  type Dish,
+} from "../data/menu";
+import { useMenu } from "../data/store";
 import { dishSpeech } from "../lib/readAloud";
 import { speak, stopSpeaking, ttsSupported, useSpeakingId } from "../lib/speech";
-import { navigate, useAnnounce, useFilters, useOrder } from "../state/app";
+import { useAnnounce, useFilters, useOrder } from "../state/app";
+import { navigate } from "../state/router";
 import { ADD_CURRENT_EVENT, READ_CURRENT_EVENT, useVoice } from "../state/voice";
 
 export function DishPage({ dish }: { dish: Dish }) {
@@ -12,11 +25,13 @@ export function DishPage({ dish }: { dish: Dish }) {
   const { add, count } = useOrder();
   const { announce } = useAnnounce();
   const { callStaff } = useVoice();
+  const { restaurant } = useMenu();
   const [removed, setRemoved] = useState<string[]>([]);
   const speakingId = useSpeakingId();
   const speechId = `dish-${dish.id}`;
   const reading = speakingId === speechId;
   const problems = conflicts(dish, filters);
+  const free = freeFromText(dish);
 
   // Ao trocar de prato, os ajustes recomeçam.
   useEffect(() => setRemoved([]), [dish.id]);
@@ -24,11 +39,18 @@ export function DishPage({ dish }: { dish: Dish }) {
   const summary = dish.customizations.filter((c) => removed.includes(c.id)).map((c) => c.summary);
 
   const addToOrder = useCallback(() => {
+    if (dish.soldOut) {
+      announce(`${dish.name} está esgotado hoje.`);
+      return;
+    }
     add(dish.id, removed);
     announce(`${dish.name} adicionado ao pedido. Seu pedido tem ${count + 1} ${count + 1 === 1 ? "item" : "itens"}.`);
-  }, [add, announce, count, dish.id, dish.name, removed]);
+  }, [add, announce, count, dish.id, dish.name, dish.soldOut, removed]);
 
-  const read = useCallback(() => speak(speechId, dishSpeech(dish)), [dish, speechId]);
+  const read = useCallback(
+    () => speak(speechId, dishSpeech(dish, restaurant.crossContactDetail)),
+    [dish, speechId, restaurant.crossContactDetail],
+  );
 
   /* Comandos de voz "adicionar" e "ler ingredientes" chegam por eventos. */
   useEffect(() => {
@@ -56,7 +78,18 @@ export function DishPage({ dish }: { dish: Dish }) {
         </h1>
         <p className="dish__price dish__price--lg">{formatPrice(dish.priceCents)}</p>
       </div>
+      <DishPhoto photoId={dish.photoId} alt={dish.photoAlt} large />
       <p className="lead">{dish.description}</p>
+      <p className="hint">Informações atualizadas em {formatDate(dish.updatedAt)}.</p>
+
+      {dish.soldOut ? (
+        <div className="notice notice--danger notice--lg">
+          <Icon name="x" size={22} />
+          <p>
+            <strong>Este prato está esgotado hoje.</strong>
+          </p>
+        </div>
+      ) : null}
 
       {problems.length ? (
         <div className="notice notice--danger notice--lg" role="alert">
@@ -100,9 +133,9 @@ export function DishPage({ dish }: { dish: Dish }) {
             <Icon name="alert" size={18} />
             <div>
               <p>
-                <strong>{dish.contains.length ? `Contém ${listAllergens(dish.contains)}.` : "Sem os 6 alérgenos dos filtros na receita."}</strong>
+                <strong>{dish.contains.length ? `Contém ${listAllergens(dish.contains)}.` : "Nenhum alérgeno dos filtros na receita."}</strong>
               </p>
-              <p>{dish.allergenDetail}</p>
+              <p>{allergenDetail(dish)}</p>
             </div>
           </div>
           <div className="notice notice--warn">
@@ -111,18 +144,19 @@ export function DishPage({ dish }: { dish: Dish }) {
               <p>
                 <strong>Risco de contato cruzado</strong>
               </p>
-              <p>{CROSS_CONTACT_DETAIL}</p>
+              <p>{restaurant.crossContactDetail}</p>
             </div>
           </div>
-          <p className="notice notice--ok">
-            <Icon name="check" size={18} />
-            <span>
-              {dish.freeFromText} Isso não elimina o risco de contato cruzado.
-            </span>
-          </p>
+          {free ? (
+            <p className="notice notice--ok">
+              <Icon name="check" size={18} />
+              <span>{free} Isso não elimina o risco de contato cruzado.</span>
+            </p>
+          ) : null}
         </section>
       </div>
 
+      {dish.customizations.length > 0 ? (
       <section className="panel stack" aria-labelledby="custom-title">
         <div>
           <h2 id="custom-title" className="section-title">
@@ -147,9 +181,10 @@ export function DishPage({ dish }: { dish: Dish }) {
         </ul>
         <p className="notice notice--warn">
           <Icon name="alert" size={18} />
-          <span>{dish.customizationWarning}</span>
+          <span>{dish.customizationWarning || DEFAULT_CUSTOMIZATION_WARNING}</span>
         </p>
       </section>
+      ) : null}
 
       <section className="panel choice" aria-labelledby="choice-title">
         <h2 id="choice-title" className="section-title">
@@ -162,9 +197,9 @@ export function DishPage({ dish }: { dish: Dish }) {
           Total: <strong>{formatPrice(dish.priceCents)}</strong>
         </p>
         <div className="dish__actions">
-          <button type="button" className="btn btn--primary" onClick={addToOrder}>
+          <button type="button" className="btn btn--primary" disabled={dish.soldOut} onClick={addToOrder}>
             <Icon name="plus" size={18} />
-            Adicionar ao pedido
+            {dish.soldOut ? "Esgotado" : "Adicionar ao pedido"}
           </button>
           <button type="button" className="btn btn--secondary" onClick={callStaff}>
             <Icon name="chat" size={18} />

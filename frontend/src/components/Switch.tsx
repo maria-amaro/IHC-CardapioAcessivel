@@ -6,17 +6,21 @@ interface SwitchProps {
   stateText?: string;
   className?: string;
   describedBy?: string;
+  disabled?: boolean;
 }
 
-export function Switch({ checked, onChange, label, stateText, className = "", describedBy }: SwitchProps) {
+export function Switch({ checked, onChange, label, stateText, className = "", describedBy, disabled = false }: SwitchProps) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
       aria-describedby={describedBy}
+      aria-disabled={disabled || undefined}
       className={`switch ${className}`}
-      onClick={() => onChange(!checked)}
+      onClick={() => {
+        if (!disabled) onChange(!checked);
+      }}
     >
       <span className="switch__track" aria-hidden="true">
         <span className="switch__thumb" />

@@ -1,7 +1,9 @@
 import {
+  allergenDetail,
   conflicts,
-  CROSS_CONTACT_DETAIL,
   formatPrice,
+  freeFromText,
+  isComplete,
   joinList,
   listAllergens,
   spokenPrice,
@@ -10,15 +12,15 @@ import {
 } from "../data/menu";
 
 /** Texto lido para um prato completo. Usa frases curtas e ordem fixa. */
-export function dishSpeech(dish: Dish): string {
+export function dishSpeech(dish: Dish, crossContactDetail: string): string {
   const parts = [
     `${dish.name}. ${spokenPrice(dish.priceCents)} por porção.`,
     `Ingredientes: ${joinList(dish.ingredients.map((i) => (i.note ? `${i.name} (${i.note})` : i.name)))}.`,
-    dish.contains.length ? `Contém ${listAllergens(dish.contains)}. ${dish.allergenDetail}` : "Nenhum dos alérgenos dos filtros faz parte da receita.",
-    dish.freeFromText,
-    `Atenção: ${CROSS_CONTACT_DETAIL}`,
+    dish.contains.length ? `Contém ${listAllergens(dish.contains)}. ${allergenDetail(dish)}` : "Nenhum dos alérgenos dos filtros faz parte da receita.",
+    freeFromText(dish),
+    `Atenção: ${crossContactDetail}`,
   ];
-  return parts.join(" ");
+  return parts.filter(Boolean).join(" ");
 }
 
 /** Texto lido para a lista de pratos visíveis. */
@@ -37,7 +39,11 @@ export function menuSpeech(dishes: Dish[], active: FilterId[]): string {
 export function dishAriaSummary(dish: Dish, active: FilterId[]): string {
   const problems = conflicts(dish, active);
   const base = `${dish.name}, ${formatPrice(dish.priceCents)}.`;
-  const allergens = dish.contains.length ? ` Contém ${listAllergens(dish.contains)}.` : " Sem os alérgenos dos filtros.";
+  const allergens = !isComplete(dish)
+    ? " Alérgenos ainda não informados."
+    : dish.contains.length
+      ? ` Contém ${listAllergens(dish.contains)}.`
+      : " Sem os alérgenos dos filtros.";
   const warn = problems.length ? ` Atenção: ${joinList(problems)}, conflita com seus filtros.` : "";
   return `${base}${allergens}${warn}`;
 }

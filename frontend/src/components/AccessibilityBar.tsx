@@ -1,5 +1,6 @@
 import { FONT_STEPS, useSettings } from "../state/settings";
-import { navigate, useAnnounce, useFilters } from "../state/app";
+import { useAnnounce, useFilters } from "../state/app";
+import { linkProps } from "../state/router";
 import { useVoice } from "../state/voice";
 import { Icon } from "./Icon";
 import { Switch } from "./Switch";
@@ -21,7 +22,7 @@ export function AccessibilityBar() {
           <h2 id="a11y-bar-title" className="a11y-bar__title">
             Acessibilidade
           </h2>
-          <a className="link-action" href="#/ajustes" onClick={(e) => { e.preventDefault(); navigate("settings"); }}>
+          <a className="link-action" {...linkProps("settings")}>
             <Icon name="gear" size={18} />
             Ajustes
           </a>
@@ -32,7 +33,7 @@ export function AccessibilityBar() {
             <button
               type="button"
               className="btn btn--icon"
-              aria-label="Diminuir texto"
+              aria-label="A menos: diminuir texto"
               disabled={isMin}
               onClick={() => announce(`Texto em ${decreaseFont()}%.`, { silentToast: true })}
             >
@@ -45,7 +46,7 @@ export function AccessibilityBar() {
             <button
               type="button"
               className="btn btn--icon"
-              aria-label="Aumentar texto"
+              aria-label="A mais: aumentar texto"
               disabled={isMax}
               onClick={() => announce(`Texto em ${increaseFont()}%.`, { silentToast: true })}
             >

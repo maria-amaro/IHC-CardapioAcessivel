@@ -1,5 +1,7 @@
-import { RESTAURANT } from "../data/menu";
-import { navigate, useAnnounce, useOrder } from "../state/app";
+import { useMenu } from "../data/store";
+import { useAnnounce, useOrder } from "../state/app";
+import { useAccount } from "../state/account";
+import { linkProps } from "../state/router";
 import { useVoice } from "../state/voice";
 import { Icon } from "./Icon";
 
@@ -14,14 +16,7 @@ export function BrandMark() {
 export function OrderButton({ className = "" }: { className?: string }) {
   const { count } = useOrder();
   return (
-    <a
-      className={`btn btn--secondary ${className}`}
-      href="#/pedido"
-      onClick={(e) => {
-        e.preventDefault();
-        navigate("order");
-      }}
-    >
+    <a className={`btn btn--secondary ${className}`} {...linkProps("order")}>
       <Icon name="bag" size={18} />
       Meu pedido · {count} {count === 1 ? "item" : "itens"}
     </a>
@@ -39,49 +34,93 @@ export function CallStaffButton({ className = "", label = "Chamar atendimento" }
 }
 
 export function RestaurantHeader() {
+  const { restaurant } = useMenu();
   return (
     <header className="restaurant">
       <BrandMark />
       <div className="restaurant__text">
-        <p className="restaurant__name">{RESTAURANT.name}</p>
-        <p className="restaurant__tagline">{RESTAURANT.tagline}</p>
+        <p className="restaurant__name">{restaurant.name}</p>
+        {restaurant.tagline ? <p className="restaurant__tagline">{restaurant.tagline}</p> : null}
       </div>
       <div className="restaurant__actions only-wide">
         <CallStaffButton />
         <OrderButton />
       </div>
+      <a className="btn btn--secondary restaurant__owner" {...linkProps("admin")}>
+        <Icon name="gear" size={18} />
+        Área do restaurante
+      </a>
     </header>
   );
 }
 
-export function Footer() {
+export function Footer({ hasMenu }: { hasMenu: boolean }) {
+  const { restaurant } = useMenu();
+  const account = useAccount();
+  const { announce } = useAnnounce();
   return (
     <footer className="footer">
-      <section className="care" aria-labelledby="care-title">
-        <h2 id="care-title" className="care__title">
-          Podemos ajudar?
-        </h2>
-        <p>
-          Sua escolha merece cuidado. Para restrições alimentares, confirme ingredientes e condições de preparo com
-          nossa equipe. Estamos aqui para ajudar.
+      {hasMenu ? (
+        <section className="care" aria-labelledby="care-title">
+          <h2 id="care-title" className="care__title">
+            Podemos ajudar?
+          </h2>
+          <p>
+            Sua escolha merece cuidado. Para restrições alimentares, confirme ingredientes e condições de preparo com
+            nossa equipe. Estamos aqui para ajudar.
+          </p>
+          <CallStaffButton label="Falar com a equipe" />
+        </section>
+      ) : null}
+      {hasMenu ? (
+        <p className="hint">
+          Tradução para Libras por VLibras (governo federal).{" "}
+          <a className="footer__link" {...linkProps("settings")}>
+            Saiba mais
+          </a>
+          .
+          {account.status === "logged" ? (
+            <>
+              {" "}
+              Você está logado como {account.email}, por isso o botão de Libras está desativado.{" "}
+              <button
+                type="button"
+                className="link-button"
+                onClick={async () => {
+                  await account.logout();
+                  announce("Você saiu da conta.");
+                }}
+              >
+                Sair da conta
+              </button>
+            </>
+          ) : null}
         </p>
-        <CallStaffButton label="Falar com a equipe" />
-      </section>
+      ) : null}
       <div className="footer__brand">
+        <p>{hasMenu && restaurant.name ? `${restaurant.name} · ` : ""}Cardápio Acessível</p>
         <p>
-          {RESTAURANT.name} · Cardápio Acessível
+          Boa comida. Mais autonomia.
+          {hasMenu ? (
+            <>
+              {" "}
+              ·{" "}
+              <a className="footer__link" {...linkProps("admin")}>
+                Área do restaurante
+              </a>
+            </>
+          ) : null}
         </p>
-        <p>Boa comida. Mais autonomia.</p>
       </div>
     </footer>
   );
 }
 
 /** Aviso visível + barra de pedido (fixos no fim da página, sem cobrir o conteúdo). */
-export function Dock() {
+export function Dock({ showOrder = true }: { showOrder?: boolean }) {
   const { toast, dismissToast } = useAnnounce();
   return (
-    <div className="dock">
+    <div className="dock" role="region" aria-label="Avisos e pedido">
       {toast ? (
         <div className="toast">
           <p>{toast}</p>
@@ -90,9 +129,11 @@ export function Dock() {
           </button>
         </div>
       ) : null}
-      <div className="dock__order only-narrow">
-        <OrderButton className="btn--block" />
-      </div>
+      {showOrder ? (
+        <div className="dock__order only-narrow">
+          <OrderButton className="btn--block" />
+        </div>
+      ) : null}
     </div>
   );
 }

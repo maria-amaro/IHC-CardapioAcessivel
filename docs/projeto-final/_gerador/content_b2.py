@@ -183,7 +183,7 @@ add(("h1", "APRESENTAÇÃO FINAL", "apres_sec"))
 add(("p", "A apresentação final tem oito slides, nas versões Cardapio_Acessivel_Apresentacao-1.pptx e .pdf (cópia do PDF em anexos/). O {ref:slides} resume o conteúdo de cada slide."))
 add(("table", "Quadro", "Slides da apresentação final", ["Slide", "Título", "Conteúdo"], [
     ["1", "Capa", "\"Escolher um prato com segurança e autonomia, para todas as pessoas\"; UFABC, Profa. Juliana Braga, 2026."],
-    ["2", "O problema", "8% das crianças e 2% dos adultos com alergia alimentar (ASBAI); mais de 6,5 milhões de brasileiros com deficiência visual (IBGE); nenhum campo padronizado de alérgenos no iFood (benchmarking da equipe)."],
+    ["2", "O problema", "8% das crianças e 2% dos adultos com alergia alimentar (ASBAI, literatura internacional); mais de 6,5 milhões de brasileiros com deficiência visual severa (IBGE, Censo 2010); nenhum campo padronizado de alérgenos no iFood (benchmarking da equipe)."],
     ["3", "Nossa solução", "Informação clara, escolha sob medida (filtros) e acessibilidade; exemplo do cardápio da Casa do Ipê."],
     ["4", "Como funciona (1/2)", "Busque, marque, filtre e confira; exemplo da Ana, com alergia a amendoim e frutos do mar."],
     ["5", "Como funciona (2/2)", "Ingredientes, alérgenos, ajustes do prato e resumo da escolha; aviso de que remover um ingrediente não elimina o contato cruzado."],
@@ -289,7 +289,7 @@ add(("table", "Quadro", "Lista de pendências do documento", ["Pendência", "Ond
 add(("h1u", "REFERÊNCIAS"))
 REFS = [
     "AMARO, Maria Fernanda Campinho. **Benchmarking: análise do iFood como referência para o projeto de cardápio acessível**. Santo André: UFABC, 2026. Trabalho da disciplina de Interação Humano-Computador.",
-    "ASSOCIAÇÃO BRASILEIRA DE ALERGIA E IMUNOLOGIA (ASBAI). **Alergia alimentar**. Disponível em: https://asbai.org.br. Acesso em: 6 dez. 2026.",
+    "ASSOCIAÇÃO BRASILEIRA DE ALERGIA E IMUNOLOGIA (ASBAI). **Conheça o passo a passo para o diagnóstico da alergia alimentar**. Disponível em: https://asbai.org.br/conheca-o-passo-a-passo-para-o-diagnostico-da-alergia-alimentar/. Acesso em: 6 dez. 2026.",
     "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 14724**: informação e documentação: trabalhos acadêmicos: apresentação. Rio de Janeiro: ABNT, 2011.",
     "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 6023**: informação e documentação: referências: elaboração. Rio de Janeiro: ABNT, 2018.",
     "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 10520**: informação e documentação: citações em documentos: apresentação. Rio de Janeiro: ABNT, 2023.",
@@ -304,7 +304,7 @@ REFS = [
     "DESIGN JUSTICE NETWORK. **Design justice network principles**. 2018. Disponível em: https://designjustice.org/read-the-principles. Acesso em: 6 dez. 2026.",
     "FRIEDMAN, Batya; HENDRY, David G. **Value sensitive design**: shaping technology with moral imagination. Cambridge, MA: MIT Press, 2019.",
     "GRAY, Colin M. et al. The dark (patterns) side of UX design. In: CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS (CHI), 2018, Montreal. **Proceedings** [...]. New York: ACM, 2018.",
-    "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Pesquisa Nacional de Saúde 2019**: ciclos de vida. Rio de Janeiro: IBGE, 2021.",
+    "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Censo Demográfico 2010**: características gerais da população, religião e pessoas com deficiência. Rio de Janeiro: IBGE, 2012.",
     "NIELSEN, Jakob. **10 usability heuristics for user interface design**. Nielsen Norman Group, 1994. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. Acesso em: 6 dez. 2026.",
     "SOMMERVILLE, Ian. **Engenharia de software**. 9. ed. São Paulo: Pearson, 2011.",
     "UNIVERSIDADE FEDERAL DO ABC. **Guia do plano de testes**: plano de testes, protocolo com usuários e evidências de execução. Interação Humano-Computador, projeto final. Santo André: UFABC, 2026. Material didático.",
